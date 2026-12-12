@@ -118,6 +118,12 @@ img.avatar{object-fit:cover;object-position:top;padding:0}
 .person p{margin:4px 0 12px;color:var(--mute)}
 .person .ct{font-size:15px;display:grid;gap:4px}
 .person .ct a{overflow-wrap:anywhere}
+.groups{display:grid;gap:36px;margin-top:36px}
+.grp h3{font-size:18px;color:var(--red);margin-bottom:14px}
+.groups .people-grid{margin-top:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.groups .person{padding:18px;align-items:center}
+.groups .person b{font-size:17px;font-stretch:106%}
+.groups .person p{margin:2px 0 0;font-size:14.5px}
 
 #projects{background:var(--dark);color:#fff}
 .proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:36px}
@@ -260,18 +266,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section id="people" class="band">
  <div class="wrap">
   <h2>People</h2>
-  <div class="people-grid">
-   <div class="person">
-    <img class="avatar" src="images/ahs.jpg" alt="Prof. Hyunsik Ahn">
-    <div><h3>Prof. Hyunsik Ahn</h3><p>Professor, lab director · AI, deep learning, cognitive robotics</p>
-     <div class="ct"><a href="mailto:hsahn@tu.ac.kr">hsahn@tu.ac.kr</a><span>+82 51-629-1000</span></div></div>
-   </div>
-   <div class="person">
-    <div class="avatar c">SA</div>
-    <div><h3>Muhammad Sadiq Amin</h3><p>Ph.D. candidate</p>
-     <div class="ct"><a href="mailto:engr.sadiq.amin@gmail.com">engr.sadiq.amin@gmail.com</a><span>+92 333 9787308</span></div></div>
-   </div>
-  </div>
+  <div class="groups" id="ppl"></div>
  </div>
 </section>
 
@@ -355,6 +350,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 {
 const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
+const ppl=[
+ ['Ph.D. candidate',['Upul Shantha Anurasiri']],
+ ['Ph.D.',['Siddiqui Muhammad Yasir','Muhammad Sadiq Amin']],
+ ['Master',['Tianshuai Zhao','Maroon Lee','Sunghyun Kim']]
+];
+const ini=n=>n.split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+$('ppl').innerHTML=ppl.map(([g,ns])=>`<div class="grp"><h3>${E(g)}</h3><div class="people-grid">${ns.map(n=>`<div class="person"><div class="avatar c">${E(ini(n))}</div><div><b>${E(n)}</b><p>${E(g)}</p></div></div>`).join('')}</div></div>`).join('');
 const ri=['Deep learning','Medical instance segmentation','Object detection','Monocular depth estimation','3D face reconstruction','Small language models (sLM)','Robot vision and robot intelligence','Cognitive robotics','Human–robot interaction','Medical image processing and services','Natural language based services','Vibe coding'];
 $('ri').innerHTML=ri.map(x=>`<span>${E(x)}</span>`).join('');
 const edu=[
