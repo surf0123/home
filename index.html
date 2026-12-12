@@ -310,8 +310,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="ph"><h2>Publications</h2><a class="btn" href="https://orcid.org/0000-0001-6233-9251">Full list on ORCID</a></div>
   <h3 class="sub">Journal and conference papers</h3>
   <ol class="pubs" id="pubs"></ol>
-  <h3 class="sub">Earlier work</h3>
-  <ol class="pubs" id="old"></ol>
  </div>
 </section>
 
@@ -398,14 +396,8 @@ const pubs=[
  ['Hyunsik Ahn','A Function as a Service Based Fog Robotic System for Cognitive Robots','Applied Sciences, Vol. 9, 4555','2019','SCIE · IF 2.842'],
  ['Hyunsik Ahn','A Sentential Cognitive System of Robots for Conversational Human-Robot Interaction','Journal of Intelligent & Fuzzy Systems, Vol. 35, pp. 6047–6059','2018','SCIE · IF 1.851']
 ];
-const old=[
- ['','Automatic Landing Method of a Reclaimer on the Stockpile','IEEE Transactions on Systems, Man, and Cybernetics, Part C','1999',''],
- ['','Overview of Superconducting Magnet Power Supply System for the KSTAR 1st Plasma Experiment','','',''],
- ['','Development of In-vessel Vertical Coil (IVC) Power Supply in KSTAR','','','']
-];
 const pub=([a,t,v,y,b])=>`<li><div><b>${E(t)}</b>${a?`<em>${E(a).replace('Hyunsik Ahn','<u>Hyunsik Ahn</u>')}</em>`:''}${v?`<span>${E(v)}</span>`:''}${b?`<small>${E(b)}</small>`:''}</div><div class="y">${E(y)}</div></li>`;
 $('pubs').innerHTML=pubs.map(pub).join('');
-$('old').innerHTML=old.map(pub).join('');
 const pat=[
  ['2022.04.22','Recycling product classification system and method using deep learning','Registered · 10-2022-2391501'],
  ['2022.02.18','3D object area division method using RGB-D data and deep learning, and its system','Registered · 10-2022-2366396'],
