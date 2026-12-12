@@ -94,6 +94,12 @@ img.avatar{object-fit:cover;object-position:top;padding:0}
 .pubs u{text-decoration-color:var(--red);text-underline-offset:3px;font-weight:600}
 .pubs small{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--red);border:1px solid currentColor;border-radius:99px;padding:2px 10px}
 .pubs+.sub{margin-top:56px}
+.pf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.pf button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pf button span{color:var(--mute);margin-left:4px}
+.pf button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pf button[aria-pressed=true] span{color:inherit;opacity:.7}
+.pf button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .card-prof dl{margin:0;display:grid;gap:10px;font-size:15px}
 .card-prof dt{color:var(--mute);font-size:13.5px}
 .card-prof dd{margin:0;overflow-wrap:anywhere}
@@ -309,6 +315,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  <div class="wrap">
   <div class="ph"><h2>Publications</h2><a class="btn" href="https://orcid.org/0000-0001-6233-9251">Full list on ORCID</a></div>
   <h3 class="sub">Journal and conference papers</h3>
+  <div class="pf" id="pf" role="group" aria-label="Filter papers"></div>
   <ol class="pubs" id="pubs"></ol>
  </div>
 </section>
@@ -392,12 +399,74 @@ const pubs=[
  ['Hyunsik Ahn, Sung Park','Contextual Emotion Appraisal Based on a Sentential Cognitive System for Robots','Applied Sciences, Vol. 11, No. 2027, pp. 1–20','2021','SCIE · IF 2.842'],
  ['Muhammad Sadiq Amin, Hyunsik Ahn, Young Bok Choi','Human Sentiment and Activity Recognition in Disaster Situations Using Social Media Images Based on Deep Learning','Sensors, Vol. 20, No. 7115, pp. 1–26','2020','SCIE · IF 3.275'],
  ['Muhammad Sadiq Amin, Siddiqui Muhammad Yasir, Hyunsik Ahn','Recognition of Pashto Handwritten Characters Based on Deep Learning','Sensors, Vol. 20, No. 5884, pp. 1–23','2020','SCIE · IF 3.275'],
- ['Hyunsik Ahn','Object Handling of Cognitive Robots Using Deep Learning Based Object Recognition','2019 IEEE SmartWorld, IEEE Xplore, published 9 April 2020','2020','Conference'],
+ ['Hyunsik Ahn','Object Handling of Cognitive Robots Using Deep Learning Based Object Recognition','2019 IEEE SmartWorld, IEEE Xplore, published 9 April 2020','2020','International conference'],
  ['Hyunsik Ahn','A Function as a Service Based Fog Robotic System for Cognitive Robots','Applied Sciences, Vol. 9, 4555','2019','SCIE · IF 2.842'],
- ['Hyunsik Ahn','A Sentential Cognitive System of Robots for Conversational Human-Robot Interaction','Journal of Intelligent & Fuzzy Systems, Vol. 35, pp. 6047–6059','2018','SCIE · IF 1.851']
+ ['Hyunsik Ahn','A Sentential Cognitive System of Robots for Conversational Human-Robot Interaction','Journal of Intelligent & Fuzzy Systems, Vol. 35, pp. 6047–6059','2018','SCIE · IF 1.851'],
+ ["Hyunbum Go, Hyunsik Ahn", "Spatial Ontology of a Language-Based Cognitive System for Human-Robot Interaction", "Journal of the Institute of Electronics and Information Engineers, Vol. 56, No. 7, pp. 31–38", "2019", "Domestic journal"],
+ ["Hyunsik Ahn", "Understanding the Era of Technological Revolution from the Perspective of Homo Mechanicus", "Information Society & Media, Vol. 19, No. 1, pp. 117–142", "2018", "Domestic journal"],
+ ["Seungyong Jung, Minguk Kim, Hyunsik Ahn", "Inferior Alveolar Nerve Canal Segmentation in CBCT Images Using TransUNet", "IEIE Summer Conference 2026, Vol. 1, pp. 1730–1734", "2026", "Domestic conference"],
+ ["Dowon Noh, Jinyoung Joo, Hyunsik Ahn", "Web-Based Vehicle License Plate Recognition System Using COTC (Channel-wise Ordered Text Classifier)", "IEIE Summer Conference 2026, Vol. 1, pp. 1735–1738", "2026", "Domestic conference"],
+ ["Mingyu Son, Hyunsik Ahn", "Dental Condition Diagnosis Using U-Mamba", "ICGHIT 2026 Proceedings, Vol. 1, pp. 102–104", "2026", "International conference"],
+ ["Mingyu Son, Hyunsik Ahn", "Image-Based Dental Condition Diagnosis Using U-Mamba", "IEIE Fall Conference 2025, Vol. 1, pp. 1735–1738", "2025", "Domestic conference"],
+ ["Tianshuai Zhao, Hyunsik Ahn", "A Pyramidal Model of Channel-Coordinates Attention for Medical Image Recognition", "ICGHIT 2025 Proceedings, Vol. 1, pp. 67–68", "2025", "International conference"],
+ ["Siddiqui Muhammad Yasir, Hyunsik Ahn", "Monocular Depth Estimation Using Latent Space Features of Autoencoder", "ICGHIT 2024 Proceedings, Vol. 1, pp. 69–71", "2024", "International conference"],
+ ["Junyeon Woo, Soonjae Kwon, Wonseok Song, Geonho Lee, Hyunsik Ahn", "Violent Behaviour Detection Algorithm Based on LSTM and CNN", "IEIE Summer Conference 2023, Vol. 1, pp. 1603–1605", "2023", "Domestic conference"],
+ ["Changgeon Lee, Wonbin Cho, Junyoung Ahn, Eunho Jung, Hyunsik Ahn", "Crowd Density Recognition Using Deep Learning-Based Human Head Detection", "IEIE Summer Conference 2023, Vol. 1, pp. 2313–2315", "2023", "Domestic conference"],
+ ["Changgeon Lee, Donghyun Kim, Jungwook Kim, Sungyoon Cho, Hyunsik Ahn", "Theft Detection Using YOLO", "IEIE Summer Conference 2023, Vol. 1, pp. 1643–1644", "2023", "Domestic conference"],
+ ["Siddiqui Muhammad Yasir, Hyunsik Ahn", "Robust Metallic Defect Detection Method with Channel Shuffling", "Proceedings of ICGHIT 2023, Vol. 1, pp. 1–3", "2023", "International conference"],
+ ["Maroon Lee, Siddiqui Muhammad Yasir, Hyunsik Ahn", "Deep Learning-Based Defect Recognition for Moving Object Surfaces", "IEIE Fall Conference 2022, Vol. 1, pp. 779–781", "2022", "Domestic conference"],
+ ["Maroon Lee, Seyoon Shin, Jinseo Kim, Changgeon Lee, Hyunsik Ahn", "Deep Learning-Based Indoor Obstacle Recognition for Assisting the Visually Impaired", "Korea Multimedia Society Fall Conference 2022, Vol. 1, pp. 1–3", "2022", "Domestic conference"],
+ ["Maroon Lee, Siddiqui Muhammad Yasir, Hyunsik Ahn", "Defect Recognition in Motion-Blurred Metal Surface Images Using YOLO", "IEIE Summer Conference 2022, Vol. 1, pp. 2267–2268", "2022", "Domestic conference"],
+ ["Siddiqui Muhammad Yasir, Hyunsik Ahn", "Enhancement of 3D Instance Segmentation Using Point Based Rendering", "Proceedings of ICGHIT 2022, Vol. 1, pp. 24–25", "2022", "International conference"],
+ ["Muhammad Sadiq Amin, Hyunsik Ahn", "PNet: Deep Learning Approach for Pashto Handwritten Characters Classification", "Proceedings of ICGHIT 2022, Vol. 1, pp. 26–27", "2022", "International conference"],
+ ["Sunghyun Kim, Hyunsik Ahn", "Human Emotion Classification from EEG Signal Using 2D CNN", "Proceedings of MITA 2021, Vol. 1, pp. 268–269", "2021", "International conference"],
+ ["Siddiqui Muhammad Yasir, Hyunsik Ahn", "A Cognitive Information Model of Objects for Cognitive Robots Using 3D Instance Segmentation", "IEIE Summer Conference 2021, Vol. 1, pp. 1919–1920", "2021", "Domestic conference"],
+ ["Sunghyun Kim, Hyunsik Ahn", "Bearing Fault Diagnosis Using 1D CNN", "IEIE Fall Conference 2020, Vol. 1, pp. 617–618", "2020", "Domestic conference"],
+ ["Muhammad Sadiq Amin, Hyunsik Ahn", "Analysis of Deep Model Training and Instance Segmentation on Tubo Dataset", "Proceedings of ICGHIT 2020, Vol. 1, pp. 40–41", "2020", "International conference"],
+ ["Siddiqui Muhammad Yasir, Hyunsik Ahn", "A Robust Registration Method for Improved Field of View", "Proceedings of ICGHIT 2020, Vol. 1, pp. 21–23", "2020", "International conference"],
+ ["Muhammad Sadiq Amin, Hyunsik Ahn", "Training Analysis of YOLO Model for Living Room Object Recognition", "IEIE Summer Conference 2019, Vol. 1, pp. 1045–1047", "2019", "Domestic conference"],
+ ["Muhammad Sadiq Amin, Hyunsik Ahn", "Empirical Evaluation of Integrated Trust Mechanism to Improve Trust in E-commerce Services", "IEIE Summer Conference 2019, Vol. 1, pp. 1042–1044", "2019", "Domestic conference"],
+ ["Hyunsik Ahn, Hyunbum Go", "Spatial Ontology for Expressing Object Relationship in Cognitive Robots", "ICGHIT 2019 Proceedings, Vol. 1, pp. 1–3", "2019", "International conference"],
+ ["Muhammad Sadiq Amin, Hyunsik Ahn", "Living Room Object Recognition for Learning to Avoid Earthquake Risks", "ICGHIT 2019 Proceedings, Vol. 1, pp. 125–128", "2019", "International conference"],
+ ["Hyunsik Ahn", "Indoor Object Recognition Using Deep Learning and a Robot Cognitive System Model", "IEIE Fall Conference 2018, Vol. 1, pp. 902–904", "2018", "Domestic conference"],
+ ["Hyunbum Go, Hyunsik Ahn", "Object Handling Using 3D Spatial Ontology of Cognitive Robots", "IEIE Summer Conference 2018, Vol. 1, pp. 1388–1390", "2018", "Domestic conference"],
+ ["Hyunbum Go, Hyunsik Ahn", "A Spatial Ontology Model for Cognitive Representation of Objects", "IEIE Summer Conference 2018, Vol. 1, pp. 1389–1392", "2018", "Domestic conference"],
+ ["Bumchang Kim, Hyunsik Ahn", "3D Object Recognition Using Deep Learning for Cognitive Robots", "ICGHIT 2018 Proceedings, Vol. 1, pp. 173–175", "2018", "International conference"],
+ ["Hyunsik Ahn", "A Cognitive Robot Platform Based on Robot Cloud", "ICGHIT 2018 Proceedings, Vol. 1, pp. 177–181", "2018", "International conference"],
+ ["Sangjun Park, Jinhyuk Lee, Jaehoon Moon, Sunho Park, Sungho Bae, Hyunsik Ahn", "Development of a Raspberry Pi-Based Remote Behaviour Imitation Robot Control System", "IEIE Fall Conference 2017, Vol. 1, pp. 996–998", "2017", "Domestic conference"],
+ ["", "Development of a Raspberry Pi-Based Wearable Behaviour Imitation Sensing System", "IEIE Fall Conference 2017", "2017", "Domestic conference"],
+ ["", "3D Object Recognition for Cognitive Robots Using YOLO", "IEIE Fall Conference 2017", "2017", "Domestic conference"],
+ ["Bumchang Kim, Donggyu Kim, Jihyun Kim, Jaehoon Moon, Sangjun Park, Hyunsun Park, Sunho Park, Hyunsik Ahn", "A Raspberry Pi-Based Home Care Service Robot", "IEIE Summer Conference 2017, Vol. 1, pp. 1418–1419", "2017", "Domestic conference"],
+ ["Hyunsik Ahn", "Event Cognition and Hierarchical Memory of Sentential Cognitive System of Robots", "Proceedings of ICGHIT 2017, Vol. 1, pp. 1–3", "2017", "International conference"],
+ ["Hyunsik Ahn, Dohyun Kim", "A Robot Cloud Service for Vision Processing of Cognitive Robots", "Proceedings of ICGHIT 2017, Vol. 1, pp. 4–6", "2017", "International conference"],
+ ["Bumchang Kim, Dohyun Kim, Hyunsik Ahn", "A Raspberry Pi-Based 3D Object Recognition System for Home Robots", "IEIE Fall Conference 2016, Vol. 1, pp. 704–705", "2016", "Domestic conference"],
+ ["Kyudae Lee, Hyunsik Ahn", "Event Cognition and a Hierarchical Memory Model of Cognitive Robots", "IEIE Fall Conference 2016, Vol. 1, pp. 883–884", "2016", "Domestic conference"],
+ ["Hyunbum Go, Hyunsik Ahn", "Spatial Ontology for Schematic Images for Cognitive Robots", "IEIE Fall Conference 2016, Vol. 1, pp. 702–703", "2016", "Domestic conference"],
+ ["Hyunsik Ahn", "An Object Descriptor Model for Spatial Reasoning of Cognitive Robots", "IEIE Conference on Convergence, Smart and Cloud Computing 2016, Vol. 1, pp. 103–105", "2016", "Domestic conference"],
+ ["Bumchang Kim, Hyunsik Ahn", "A Raspberry Pi-Based IoT Home Robot Platform", "IEIE Joint Workshop and Conference on Medical Electronics Convergence 2016, Vol. 1, pp. 5–6", "2016", "Domestic conference"],
+ ["Hyunbum Go, Junghoon Lee, Hyunsik Ahn", "An NUI System for Robot Control Using Surface Electromyography", "IEIE Joint Workshop and Conference on Medical Electronics Convergence 2016, Vol. 1, pp. 7–8", "2016", "Domestic conference"],
+ ["Hyunsik Ahn", "A Multimedia-Enhanced IoT Platform Using DM368", "IEIE Summer Conference 2016, Vol. 1, pp. 1951–1952", "2016", "Domestic conference"],
+ ["Hyunsik Ahn", "Cognitive Linguistic Representation and Memory of Object Handling Motions for Cognitive Robots", "IEIE Summer Conference 2016, Vol. 1, pp. 1949–1950", "2016", "Domestic conference"],
+ ["Joonho Moon, Hyunsik Ahn", "Noise Removal Performance Analysis of a 3D Median Filter for Cognitive Robots", "IEIE Summer Conference 2016, Vol. 1, pp. 1876–1877", "2016", "Domestic conference"],
+ ["You-Sik Hong, Hyunsik Ahn, Chun Kwan Park", "An Oriental Health Diagnosis System Based on Web", "Proceedings of ICGHIT 2016, Vol. 1, pp. 794–95", "2016", "International conference"],
+ ["Hyunsik Ahn", "A CaaS Model Based on Cloud/IoT Service for Cognitive Robots", "Proceedings of ICGHIT 2016, Vol. 1, pp. 106–107", "2016", "International conference"],
+ ["Hyunsik Ahn", "3 Dimensional Segmentation of Depth Images for Cognitive Robots", "Proceedings of ICGHIT 2016, Vol. 1, pp. 104–105", "2016", "International conference"],
+ ["Hyunsik Ahn", "A Cognitive Linguistic Representation Structure of Object Handling Motions for Cognitive Robots", "IEIE Fall Conference 2015, Vol. 1, pp. 765–767", "2015", "Domestic conference"],
+ ["Joonho Moon, Changyong Jeon, Hyunsik Ahn", "A 3D Object Description Model for Cognitive Robots", "IEIE Fall Conference 2015, Vol. 1, pp. 704–705", "2015", "Domestic conference"],
+ ["Hyunsik Ahn", "CaaS Modelling for Cloud-Based Cognitive Robots", "IEIE Conference on Convergence, Smart and Cloud Computing 2015, Vol. 1, pp. 101–103", "2015", "Domestic conference"],
+ ["Changyong Jeon, Joonho Moon, Hyunsik Ahn", "Object Handling Motions of Robots Using a Hierarchical Cognitive Linguistic Motion Model", "IEIE Summer Conference 2015, Vol. 1, pp. 1432–1433", "2015", "Domestic conference"],
+ ["Changyong Jeon, Joonho Moon, Hyunsik Ahn", "3D Region Segmentation for Object Recognition in Depth Images for Cognitive Robots", "IEIE Summer Conference 2015, Vol. 1, pp. 1395–1396", "2015", "Domestic conference"],
+ ["Hyunsik Ahn", "Reuse of Commands in a Hierarchical Motion Model for Robot Control", "Proceedings of ICGHIT 2015, Vol. 1, pp. 21–23", "2015", "International conference"],
+ ["Joonho Moon, Hyunsik Ahn", "A Linguistic Cognitive Structure of the Existence of Objects for Cognitive Robots", "Proceedings of ICGHIT 2015, Vol. 1, pp. 24–26", "2015", "International conference"]
 ];
 const pub=([a,t,v,y,b])=>`<li><div><b>${E(t)}</b>${a?`<em>${E(a).replace('Hyunsik Ahn','<u>Hyunsik Ahn</u>')}</em>`:''}${v?`<span>${E(v)}</span>`:''}${b?`<small>${E(b)}</small>`:''}</div><div class="y">${E(y)}</div></li>`;
-$('pubs').innerHTML=pubs.map(pub).join('');
+pubs.sort((a,b)=>b[3]-a[3]);
+const kind=b=>/SCIE|journal/i.test(b)?'j':'c';
+const fl=[['all','All'],['j','Journals'],['c','Conferences']];
+const draw=f=>{$('pubs').innerHTML=pubs.filter(r=>f=='all'||kind(r[4])==f).map(pub).join('');document.querySelectorAll('#pf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==f))};
+$('pf').innerHTML=fl.map(([k,l])=>`<button type="button" data-f="${k}">${l} <span>${k=='all'?pubs.length:pubs.filter(r=>kind(r[4])==k).length}</span></button>`).join('');
+$('pf').addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(b.dataset.f)});
+draw('all');
 const pat=[
  ['2022.04.22','Recycling product classification system and method using deep learning','Registered · 10-2022-2391501'],
  ['2022.02.18','3D object area division method using RGB-D data and deep learning, and its system','Registered · 10-2022-2366396'],
