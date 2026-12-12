@@ -39,7 +39,7 @@ nav li a:hover,nav li a:focus-visible{color:#fff;background:#ffffff14;outline:no
 #top .lead{color:#2a2d34}
 #top .tags span{border-color:#14161b40;color:#14161b;background:#ffffff26}
 #top .btn.ghost{border-color:#14161b59;color:#14161b}
-.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
 .hero .txt{padding-bottom:clamp(40px,6vw,96px)}
 .kicker{color:var(--cyan);font-weight:600;margin-bottom:18px}
 .hero h1{font-size:clamp(38px,5.2vw,72px);letter-spacing:-.01em}
@@ -50,8 +50,8 @@ nav li a:hover,nav li a:focus-visible{color:#fff;background:#ffffff14;outline:no
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--red);color:#fff}
 .btn.ghost{background:transparent;border:1px solid #ffffff40}
 .btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-.art{align-self:end;margin-right:calc(-1*max(5vw,16px))}
-.art img{width:100%;height:auto}
+.art{align-self:end;justify-self:end;margin-right:calc(-1*max(5vw,16px));width:100%;max-width:560px}
+.art img{width:100%;height:auto;margin-left:auto}
 
 .prof .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(28px,5vw,80px)}
 .card-prof{background:var(--soft);border-radius:18px;padding:28px;position:sticky;top:96px;align-self:start}
@@ -166,7 +166,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:860px){
  .two,.lab-grid,.hl div,.hero,.prof .grid,.proj{grid-template-columns:minmax(0,1fr)}
  .hero .txt{padding-bottom:0}
- .art{margin-top:8px}
+ .art{margin-top:8px;justify-self:center;margin-right:0;max-width:460px}
  .card-prof{position:static}
  .tl .row{grid-template-columns:minmax(0,1fr);gap:4px}
  .pubs li{grid-template-columns:40px minmax(0,1fr)}
@@ -207,7 +207,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    <div class="tags"><span>Deep learning</span><span>Computer vision</span><span>Robot control</span><span>Cognitive robotics</span><span>Natural language processing</span></div>
    <div class="cta"><a class="btn" href="#research">View research areas</a><a class="btn ghost" href="#contact">Get in touch</a></div>
   </div>
-  <div class="art"><img src="images/tubo.jpg" alt="Tubo, the lab's humanoid service robot, waving" width="760" height="347"></div>
+  <div class="art"><img src="images/tubo.png" alt="Tubo, the lab's humanoid service robot, waving" width="535" height="520"></div>
  </div>
 </header>
 
