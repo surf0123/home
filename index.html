@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cognitive Robotics Lab</title>
-<meta name="claude:search" content="A one-page academic website for a university cognitive robotics research lab. It introduces the professor, the lab members, the lab's robot project and selected publications, with contact details and a location link. It opens on a photo of a white humanoid robot on a grey band, then a dark gallery of robot vision images, followed by clean white sections, like a modern faculty or research group homepage.">
+<title>Deep Learning &amp; Cognitive Robotics Lab</title>
+<meta name="claude:search" content="A one-page academic website for a university deep learning and cognitive robotics research lab. It introduces the lab, its research areas, the professor, the lab members, the lab's robot project and selected publications, with contact details and a location link. It opens on a photo of a white humanoid robot on a grey band, then a dark gallery of robot vision images, followed by clean white sections, like a modern faculty or research group homepage.">
 <meta name="description" content="Cognitive Robotics Lab, Department of Robot System Engineering, Tongmyong University, Busan. Robot intelligence, robot vision and cognitive robotics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@ nav li a:hover,nav li a:focus-visible{color:#fff;background:#ffffff14;outline:no
 .hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:end}
 .hero .txt{padding-bottom:clamp(40px,6vw,96px)}
 .kicker{color:var(--cyan);font-weight:600;margin-bottom:18px}
-.hero h1{font-size:clamp(40px,6.4vw,84px);letter-spacing:-.01em}
+.hero h1{font-size:clamp(38px,5.2vw,72px);letter-spacing:-.01em}
 .hero p.lead{font-size:clamp(17px,1.5vw,19px);max-width:34em;margin-top:22px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .tags span{border:1px solid #ffffff2e;border-radius:99px;padding:6px 14px;font-size:14px;color:#e6e9ee}
@@ -53,10 +53,26 @@ nav li a:hover,nav li a:focus-visible{color:#fff;background:#ffffff14;outline:no
 .art{align-self:end;margin-right:calc(-1*max(5vw,16px))}
 .art img{width:100%;height:auto}
 
-#about .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(28px,5vw,80px)}
+.prof .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(28px,5vw,80px)}
 .card-prof{background:var(--soft);border-radius:18px;padding:28px;position:sticky;top:96px;align-self:start}
 .avatar{width:96px;height:96px;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center;font-weight:800;font-size:34px;font-stretch:112%;margin-bottom:18px;border:3px solid var(--red)}
 .card-prof .role{color:var(--mute);margin:6px 0 18px}
+.photo{width:132px;height:176px;object-fit:cover;border-radius:12px;margin-bottom:18px;border-bottom:4px solid var(--red)}
+img.avatar{object-fit:cover;object-position:top;padding:0}
+.lab{background:var(--soft)}
+.lab h2{margin-bottom:32px}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+.lab-txt p{font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+.hl{display:grid;gap:0}
+.hl div{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px}
+.hl div:first-child{border-top:3px solid var(--red)}
+.hl span{color:var(--mute)}
+.ra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin-top:36px}
+.ra>div{border:1px solid var(--line);border-radius:18px;padding:26px}
+.ra h3{margin-bottom:10px}
+.ra p{color:var(--mute);font-size:15.5px}
+.ra ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15.5px}
+.ra li::marker{color:var(--red)}
 .card-prof dl{margin:0;display:grid;gap:10px;font-size:15px}
 .card-prof dt{color:var(--mute);font-size:13.5px}
 .card-prof dd{margin:0;overflow-wrap:anywhere}
@@ -121,7 +137,7 @@ footer{background:var(--dark);color:#9aa1ad;padding:28px max(5vw,16px);font-size
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 @media(max-width:860px){
- .hero,#about .grid,.proj{grid-template-columns:minmax(0,1fr)}
+ .lab-grid,.hl div,.hero,.prof .grid,.proj{grid-template-columns:minmax(0,1fr)}
  .hero .txt{padding-bottom:0}
  .art{margin-top:8px}
  .card-prof{position:static}
@@ -141,10 +157,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <nav aria-label="Main">
  <div class="wrap">
-  <a class="brand" href="#top"><i></i>Cognitive Robotics Lab</a>
+  <a class="brand" href="#top"><i></i>DL &amp; Cognitive Robotics Lab</a>
   <ul>
-   <li><a href="#about">Introduction</a></li>
+   <li><a href="#about">About</a></li>
    <li><a href="#people">People</a></li>
+   <li><a href="#research">Research</a></li>
    <li><a href="#projects">Projects</a></li>
    <li><a href="#publications">Publications</a></li>
    <li><a href="#contact">Contact</a></li>
@@ -155,31 +172,49 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <header id="top" class="band">
  <div class="wrap hero">
   <div class="txt">
-   <div class="kicker">Department of Robot System Engineering · Tongmyong University, Busan</div>
-   <h1>Cognitive Robotics Lab</h1>
-   <p class="lead">We build robots that learn, sense and understand the people around them, from robot vision and intelligence to humanified, autonomous platforms.</p>
-   <div class="tags"><span>Robot intelligence</span><span>Robot vision</span><span>Robotic learning &amp; sensing</span><span>Cognitive robotics</span></div>
-   <div class="cta"><a class="btn" href="#projects">See our projects</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+   <div class="kicker">AI &amp; Robotics Research Laboratory · Tongmyong University, Busan</div>
+   <h1>Deep Learning &amp; Cognitive Robotics Lab</h1>
+   <p class="lead">Leading future technology through the convergence of artificial intelligence and robotics, with cognitive systems that let people and robots work together naturally.</p>
+   <div class="tags"><span>Deep learning</span><span>Computer vision</span><span>Robot control</span><span>Cognitive robotics</span><span>Natural language processing</span></div>
+   <div class="cta"><a class="btn" href="#research">View research areas</a><a class="btn ghost" href="#contact">Get in touch</a></div>
   </div>
   <div class="art"><img src="images/tubo.jpg" alt="Tubo, the lab's humanoid service robot, waving" width="760" height="347"></div>
  </div>
 </header>
 
-<section id="about" class="band">
+<section id="about" class="band lab">
+ <div class="wrap">
+  <h2>About the lab</h2>
+  <div class="lab-grid">
+   <div class="lab-txt">
+    <p>The Deep Learning &amp; Cognitive Robotics Laboratory develops new solutions through integrated research in artificial intelligence, machine learning and robotics.</p>
+    <p>We build cognitive systems with deep learning algorithms and intelligent robot control, and work with industry to put research results into practice.</p>
+   </div>
+   <div class="hl">
+    <div><b>Research goal</b><span>Cognitive technology for natural human–robot interaction</span></div>
+    <div><b>Core technologies</b><span>Deep learning, computer vision, natural language processing, robot control</span></div>
+    <div><b>Collaboration</b><span>Joint research with universities, research institutes and industry in Korea and abroad</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="professor" class="band prof">
  <div class="wrap grid">
   <aside class="card-prof">
-   <div class="avatar">HA</div>
+   <img class="photo" src="images/ahs.jpg" alt="Prof. Hyunsik Ahn" width="241" height="321">
    <h3>Dr. Hyunsik Ahn</h3>
-   <div class="role">Associate Professor, Department of Robot System Engineering, Tongmyong University</div>
+   <div class="role">Professor, Department of Robot System Engineering, Tongmyong University</div>
    <dl>
     <div><dt>Email</dt><dd><a href="mailto:hsahn@tu.ac.kr">hsahn@tu.ac.kr</a></dd></div>
     <div><dt>Phone</dt><dd>+82 51-629-1000</dd></div>
+    <div><dt>Research</dt><dd>Deep learning, computer vision, robotics</dd></div>
     <div><dt>Affiliations</dt><dd>IEEE member · Vice president, Computer Society of IEEK</dd></div>
    </dl>
   </aside>
   <div class="bio">
-   <h2>Welcome to the Cognitive Robotics Lab</h2>
-   <p>Hyunsik Ahn is an associate professor in the Department of Robot System Engineering at Tongmyong University, Busan, Korea. He received his B.S. and M.S. degrees in Electronics Engineering from Kyungpook National University in 1986 and 1989, and his Ph.D. in 1998. He also received an M.S. in Sociology from Pusan National University in 2007.</p>
+   <h2>Professor Hyunsik Ahn</h2>
+   <p>Hyunsik Ahn is a professor in the Department of Robot System Engineering at Tongmyong University, Busan, Korea. He received his B.S. and M.S. degrees in Electronics Engineering from Kyungpook National University in 1986 and 1989, and his Ph.D. in 1998. He also received an M.S. in Sociology from Pusan National University in 2007.</p>
    <p>From 1992 to 1998 he was a senior researcher at the Research Institute of Industrial Science and Technology (RIST). In 2007 he was a visiting researcher at the Computational Perception Lab of Georgia Tech, USA.</p>
    <p>He serves as a vice president of the Computer Society of the Institute of Electronics Engineers of Korea (IEEK), served as program chair of the International Conference on Green and Human Information Technology (ICGHIT) 2013, and is a member of the IEEE.</p>
    <p>His research interests include robot intelligence, robot vision and cognitive robotics. He is also interested in the ethics of technology and the sociology of robot society.</p>
@@ -200,8 +235,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <h2>People</h2>
   <div class="people-grid">
    <div class="person">
-    <div class="avatar">HA</div>
-    <div><h3>Hyunsik Ahn</h3><p>Ph.D. · Associate Professor, lab director</p>
+    <img class="avatar" src="images/ahs.jpg" alt="Prof. Hyunsik Ahn">
+    <div><h3>Prof. Hyunsik Ahn</h3><p>Professor, lab director · Deep learning, computer vision, robotics</p>
      <div class="ct"><a href="mailto:hsahn@tu.ac.kr">hsahn@tu.ac.kr</a><span>+82 51-629-1000</span></div></div>
    </div>
    <div class="person">
@@ -210,6 +245,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
      <div class="ct"><a href="mailto:engr.sadiq.amin@gmail.com">engr.sadiq.amin@gmail.com</a><span>+92 333 9787308</span></div></div>
    </div>
   </div>
+ </div>
+</section>
+
+<section id="research" class="band">
+ <div class="wrap">
+  <h2>Research areas</h2>
+  <div class="ra" id="ra"></div>
  </div>
 </section>
 
@@ -253,7 +295,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </section>
 
 <footer>
- <div class="wrap"><span>© Cognitive Robotics Lab, Tongmyong University</span><a href="#top">Back to top</a></div>
+ <div class="wrap"><span>© Deep Learning &amp; Cognitive Robotics Lab, Tongmyong University</span><a href="#top">Back to top</a></div>
 </footer>
 
 <script>
@@ -266,7 +308,7 @@ const tl=[
  ['2007','M.S., Sociology','Pusan National University'],
  ['2007','Visiting researcher','Computational Perception Lab, Georgia Tech, USA'],
  ['2013','Program chair','International Conference on Green and Human Information Technology (ICGHIT)'],
- ['Now','Associate professor','Department of Robot System Engineering, Tongmyong University']
+ ['Now','Professor','Department of Robot System Engineering, Tongmyong University']
 ];
 document.getElementById('tl').innerHTML=tl.map(([y,w,s])=>`<div class="row"><div class="yr">${y}</div><div class="what"><b>${w}</b>${s?`<span>${s}</span>`:''}</div></div>`).join('');
 const pubs=[
@@ -275,6 +317,13 @@ const pubs=[
  ['Development of In-vessel Vertical Coil (IVC) power supply in KSTAR','','']
 ];
 document.getElementById('pubs').innerHTML=pubs.map(([t,v,y])=>`<li><div><b>${t}</b>${v?`<span>${v}</span>`:''}</div><div class="y">${y}</div></li>`).join('');
+const ra=[
+ ['Cognitive robotics','Robot cognitive systems built on deep learning, and human–robot interaction.',['Object recognition and tracking','Behaviour prediction and understanding','Autonomous navigation']],
+ ['Deep learning algorithms','Building and optimising efficient deep learning models.',['Lightweight model design','Transfer learning','Real-time processing systems']],
+ ['Computer vision','Processing and understanding image and video data.',['Object detection and segmentation','3D reconstruction','Real-time video processing']],
+ ['Natural language processing','Understanding and generating human language.',['Intent analysis','Sentiment classification','Conversation systems']]
+];
+document.getElementById('ra').innerHTML=ra.map(([t,d,l])=>`<div><h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 const gal=[
  [['3d.jpg'],'RGB-D object recognition','Depth map, point cloud and deep-learning detection of a cup, a sports ball and a bottle on a table.'],
  [['3d2.jpg','3d1.jpg'],'3D shape reconstruction','From a depth image to a point cloud and a surface mesh of a cup.'],
