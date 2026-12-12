@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deep Learning &amp; Cognitive Robotics Lab</title>
-<meta name="claude:search" content="A one-page academic website for a university deep learning and cognitive robotics research lab. It introduces the lab, its research areas, the professor, the lab members, the lab's robot project and selected publications, with contact details and a location link. It opens on a photo of a white humanoid robot on a grey band, then a dark gallery of robot vision images, followed by clean white sections, like a modern faculty or research group homepage.">
+<meta name="claude:search" content="A one-page academic website for a university deep learning and cognitive robotics research lab. It introduces the lab, its research areas, the professor with education, experience, funded projects, publications, patents and teaching, the lab members, the lab's robot project and selected publications, with contact details and a location link. It opens on a photo of a white humanoid robot on a grey band, then a dark gallery of robot vision images, followed by clean white sections, like a modern faculty or research group homepage.">
 <meta name="description" content="Cognitive Robotics Lab, Department of Robot System Engineering, Tongmyong University, Busan. Robot intelligence, robot vision and cognitive robotics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
@@ -73,6 +73,27 @@ img.avatar{object-fit:cover;object-position:top;padding:0}
 .ra p{color:var(--mute);font-size:15.5px}
 .ra ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15.5px}
 .ra li::marker{color:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 28px}
+.figs div{border-top:3px solid var(--ink);padding-top:10px}
+.figs div:first-child{border-color:var(--red)}
+.figs b{display:block;font-size:clamp(30px,3.6vw,44px);font-stretch:112%;font-weight:800;line-height:1.1}
+.figs span{color:var(--mute);font-size:14px}
+.sm{font-size:18px;margin:28px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--soft);border-radius:99px;padding:6px 14px;font-size:14.5px}
+.chips.big span{background:var(--bg);border:1px solid var(--line);font-size:15.5px;padding:8px 16px}
+#teaching .chips.big span{background:var(--soft);border:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.two h2{margin-bottom:28px}
+.tl i{display:block;font-style:normal;color:var(--mute);font-size:14.5px;margin-top:4px}
+#funding h2,#patents h2{margin-bottom:28px}
+.fund .row{grid-template-columns:minmax(0,170px) minmax(0,1fr)}
+.note{color:var(--mute);margin:-16px 0 20px}
+.ph{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.pubs em{display:block;font-style:normal;font-size:15px;margin-top:4px}
+.pubs u{text-decoration-color:var(--red);text-underline-offset:3px;font-weight:600}
+.pubs small{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--red);border:1px solid currentColor;border-radius:99px;padding:2px 10px}
+.pubs+.sub{margin-top:56px}
 .card-prof dl{margin:0;display:grid;gap:10px;font-size:15px}
 .card-prof dt{color:var(--mute);font-size:13.5px}
 .card-prof dd{margin:0;overflow-wrap:anywhere}
@@ -85,8 +106,8 @@ img.avatar{object-fit:cover;object-position:top;padding:0}
 .path{background:var(--soft)}
 .path h2{margin-bottom:36px}
 .tl{display:grid;gap:0}
-.tl .row{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:24px;padding:20px 0;border-top:1px solid var(--line)}
-.tl .yr{font-weight:800;font-stretch:112%;font-size:22px;color:var(--red)}
+.tl .row{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+.tl .yr{font-weight:800;font-stretch:112%;font-size:19px;color:var(--red)}
 .tl .what b{display:block;font-size:17px}
 .tl .what span{color:var(--mute)}
 
@@ -137,7 +158,7 @@ footer{background:var(--dark);color:#9aa1ad;padding:28px max(5vw,16px);font-size
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 @media(max-width:860px){
- .lab-grid,.hl div,.hero,.prof .grid,.proj{grid-template-columns:minmax(0,1fr)}
+ .two,.lab-grid,.hl div,.hero,.prof .grid,.proj{grid-template-columns:minmax(0,1fr)}
  .hero .txt{padding-bottom:0}
  .art{margin-top:8px}
  .card-prof{position:static}
@@ -160,10 +181,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <a class="brand" href="#top"><i></i>DL &amp; Cognitive Robotics Lab</a>
   <ul>
    <li><a href="#about">About</a></li>
+   <li><a href="#professor">Professor</a></li>
    <li><a href="#people">People</a></li>
    <li><a href="#research">Research</a></li>
    <li><a href="#projects">Projects</a></li>
    <li><a href="#publications">Publications</a></li>
+   <li><a href="#patents">Patents</a></li>
    <li><a href="#contact">Contact</a></li>
   </ul>
  </div>
@@ -172,7 +195,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <header id="top" class="band">
  <div class="wrap hero">
   <div class="txt">
-   <div class="kicker">AI &amp; Robotics Research Laboratory · Tongmyong University, Busan</div>
+   <div class="kicker">AI &amp; Robotics Research Laboratory · Department of Artificial Intelligence Applications, Tongmyong University</div>
    <h1>Deep Learning &amp; Cognitive Robotics Lab</h1>
    <p class="lead">Leading future technology through the convergence of artificial intelligence and robotics, with cognitive systems that let people and robots work together naturally.</p>
    <div class="tags"><span>Deep learning</span><span>Computer vision</span><span>Robot control</span><span>Cognitive robotics</span><span>Natural language processing</span></div>
@@ -203,30 +226,34 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  <div class="wrap grid">
   <aside class="card-prof">
    <img class="photo" src="images/ahs.jpg" alt="Prof. Hyunsik Ahn" width="241" height="321">
-   <h3>Dr. Hyunsik Ahn</h3>
-   <div class="role">Professor, Department of Robot System Engineering, Tongmyong University</div>
+   <h3>Prof. Hyunsik Ahn, Ph.D.</h3>
+   <div class="role">Professor, Department of Artificial Intelligence Applications, Tongmyong University</div>
    <dl>
     <div><dt>Email</dt><dd><a href="mailto:hsahn@tu.ac.kr">hsahn@tu.ac.kr</a></dd></div>
     <div><dt>Phone</dt><dd>+82 51-629-1000</dd></div>
-    <div><dt>Research</dt><dd>Deep learning, computer vision, robotics</dd></div>
-    <div><dt>Affiliations</dt><dd>IEEE member · Vice president, Computer Society of IEEK</dd></div>
+    <div><dt>ORCID</dt><dd><a href="https://orcid.org/0000-0001-6233-9251">0000-0001-6233-9251</a></dd></div>
+    <div><dt>Service</dt><dd>General Co-Chair, ICGHIT · IEEE member</dd></div>
    </dl>
   </aside>
   <div class="bio">
    <h2>Professor Hyunsik Ahn</h2>
-   <p>Hyunsik Ahn is a professor in the Department of Robot System Engineering at Tongmyong University, Busan, Korea. He received his B.S. and M.S. degrees in Electronics Engineering from Kyungpook National University in 1986 and 1989, and his Ph.D. in 1998. He also received an M.S. in Sociology from Pusan National University in 2007.</p>
-   <p>From 1992 to 1998 he was a senior researcher at the Research Institute of Industrial Science and Technology (RIST). In 2007 he was a visiting researcher at the Computational Perception Lab of Georgia Tech, USA.</p>
-   <p>He serves as a vice president of the Computer Society of the Institute of Electronics Engineers of Korea (IEEK), served as program chair of the International Conference on Green and Human Information Technology (ICGHIT) 2013, and is a member of the IEEE.</p>
-   <p>His research interests include robot intelligence, robot vision and cognitive robotics. He is also interested in the ethics of technology and the sociology of robot society.</p>
-   <div class="interests"><div>Robot intelligence</div><div>Robot vision</div><div>Cognitive robotics</div><div>Ethics &amp; sociology of robots</div></div>
+   <div class="figs"><div><b>100+</b><span>journal and conference papers</span></div><div><b>13</b><span>patents and registrations</span></div><div><b>1998</b><span>at Tongmyong University since</span></div></div>
+   <p>Hyunsik Ahn is a professor in the Department of Artificial Intelligence Applications at Tongmyong University, Busan, Korea, where he has taught and led research since 1998. He received his B.S., M.S. and Ph.D. degrees in Electronics Engineering from Kyungpook National University, and an interdisciplinary M.S. in Sociology from Pusan National University, specialising in the sociology of robot societies.</p>
+   <p>He began his research career as a senior researcher at the Research Institute of Industrial Science and Technology (RIST) from 1992 to 1998, and was a visiting scholar at the School of Interactive Computing, Georgia Institute of Technology, USA, in 2007–2008.</p>
+   <p>He served as President of the Computer Society of the Institute of Electronics and Information Engineers of Korea (IEIE) in 2015–2016, has been General Co-Chair of the International Conference on Green and Human Information Technology (ICGHIT) since 2017, and is a member of the IEEE. He has been principal investigator on many research projects and teaches undergraduate and graduate courses in AI and electronics.</p>
+   <p>His research covers artificial intelligence, deep learning, generative AI for natural language processing, cognitive robotics, human–robot interaction and the socio-ethical side of automation. He has published over 100 articles in international journals and peer-reviewed conference proceedings.</p>
+   <h3 class="sm">Research interests</h3>
+   <div class="chips" id="ri"></div>
   </div>
  </div>
 </section>
 
 <section class="band path" aria-labelledby="path-h">
  <div class="wrap">
-  <h2 id="path-h">Education and career</h2>
-  <div class="tl" id="tl"></div>
+  <div class="two">
+   <div><h2 id="path-h">Education</h2><div class="tl" id="edu"></div></div>
+   <div><h2>Experience</h2><div class="tl" id="exp"></div></div>
+  </div>
  </div>
 </section>
 
@@ -236,7 +263,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="people-grid">
    <div class="person">
     <img class="avatar" src="images/ahs.jpg" alt="Prof. Hyunsik Ahn">
-    <div><h3>Prof. Hyunsik Ahn</h3><p>Professor, lab director · Deep learning, computer vision, robotics</p>
+    <div><h3>Prof. Hyunsik Ahn</h3><p>Professor, lab director · AI, deep learning, cognitive robotics</p>
      <div class="ct"><a href="mailto:hsahn@tu.ac.kr">hsahn@tu.ac.kr</a><span>+82 51-629-1000</span></div></div>
    </div>
    <div class="person">
@@ -252,6 +279,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  <div class="wrap">
   <h2>Research areas</h2>
   <div class="ra" id="ra"></div>
+ </div>
+</section>
+
+<section id="funding" class="band path">
+ <div class="wrap">
+  <h2>Research funding and grants</h2>
+  <div class="fund" id="fund"></div>
  </div>
 </section>
 
@@ -278,8 +312,26 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <section id="publications" class="band">
  <div class="wrap">
-  <h2>Selected publications</h2>
+  <div class="ph"><h2>Publications</h2><a class="btn" href="https://orcid.org/0000-0001-6233-9251">Full list on ORCID</a></div>
+  <h3 class="sub">Journal and conference papers</h3>
   <ol class="pubs" id="pubs"></ol>
+  <h3 class="sub">Earlier work</h3>
+  <ol class="pubs" id="old"></ol>
+ </div>
+</section>
+
+<section id="patents" class="band path">
+ <div class="wrap">
+  <h2>Patents</h2>
+  <p class="note">Korean registrations and applications</p>
+  <div class="tl" id="pat"></div>
+ </div>
+</section>
+
+<section id="teaching" class="band">
+ <div class="wrap two">
+  <div><h2>Teaching</h2><div class="chips big" id="teach"></div></div>
+  <div><h2>Skills</h2><div class="chips big" id="skills"></div></div>
  </div>
 </section>
 
@@ -289,6 +341,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="ct-grid">
    <div><small>Email</small><b><a href="mailto:hsahn@tu.ac.kr">hsahn@tu.ac.kr</a></b></div>
    <div><small>Phone</small><b>+82 51-629-1000</b></div>
+   <div><small>ORCID</small><b><a href="https://orcid.org/0000-0001-6233-9251">0000-0001-6233-9251</a></b></div>
    <div><small>Address</small><b>Tongmyong University, 428 Sinseon-ro, Nam-gu, Busan, Korea</b><br><a href="https://maps.google.com/?q=428+Sinseon-ro,+Nam-gu,+Busan,+South+Korea">Open in Google Maps</a></div>
   </div>
  </div>
@@ -300,23 +353,77 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <script>
 {
-const tl=[
- ['1986','B.S., Electronics Engineering','Kyungpook National University'],
- ['1989','M.S., Electronics Engineering','Kyungpook National University'],
- ['1992 – 1998','Senior researcher','Research Institute of Industrial Science and Technology (RIST)'],
- ['1998','Ph.D.',''],
- ['2007','M.S., Sociology','Pusan National University'],
- ['2007','Visiting researcher','Computational Perception Lab, Georgia Tech, USA'],
- ['2013','Program chair','International Conference on Green and Human Information Technology (ICGHIT)'],
- ['Now','Professor','Department of Robot System Engineering, Tongmyong University']
+const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const ri=['Deep learning','Medical instance segmentation','Object detection','Monocular depth estimation','3D face reconstruction','Small language models (sLM)','Robot vision and robot intelligence','Cognitive robotics','Human–robot interaction','Medical image processing and services','Natural language based services','Vibe coding'];
+$('ri').innerHTML=ri.map(x=>`<span>${E(x)}</span>`).join('');
+const edu=[
+ ['1992 – 1998','Ph.D., Electronics Engineering','Kyungpook National University','Dissertation: Global and Local Range Findings for Large Scale Material Handling'],
+ ['2005 – 2009','M.S., Sociology','Pusan National University','Dissertation: A Study on the Advent of Robot Society and Its Issues in the Ethics of Technology, in the View of Homo Mechanicus'],
+ ['1987 – 1989','M.S., Electronics Engineering','Kyungpook National University','Dissertation: IC Chip Pattern Recognition Using Vertex Shape Matching'],
+ ['1982 – 1986','B.S., Electronics Engineering','Kyungpook National University','']
 ];
-document.getElementById('tl').innerHTML=tl.map(([y,w,s])=>`<div class="row"><div class="yr">${y}</div><div class="what"><b>${w}</b>${s?`<span>${s}</span>`:''}</div></div>`).join('');
+const exp=[
+ ['1998 – now','Professor','Tongmyong University, Department of Artificial Intelligence Applications',''],
+ ['2017 – now','General Co-Chair','International Conference on Green and Human Information Technology (ICGHIT)',''],
+ ['2015 – 2016','President','IEIE Computer Society, Korea',''],
+ ['2007 – 2008','Visiting scholar','Georgia Institute of Technology, School of Interactive Computing','Human–robot interaction, sentential cognitive systems of robots'],
+ ['1992 – 1998','Senior researcher','Research Institute of Industrial Science & Technology (RIST)','Industrial robots, laser range finding, 3D modelling of industrial sites, autonomous material handling']
+];
+const row=([y,w,s,d])=>`<div class="row"><div class="yr">${E(y)}</div><div class="what"><b>${E(w)}</b>${s?`<span>${E(s)}</span>`:''}${d?`<i>${E(d)}</i>`:''}</div></div>`;
+$('edu').innerHTML=edu.map(row).join('');
+$('exp').innerHTML=exp.map(row).join('');
+const fund=[
+ ['2022','Industry–academic Collabo R&D, Ministry of SMEs and Startups','Co-operative Multi-Robot based Wiring Harness Assembly/Inspection Smartization System Design and Simulation','2022.05 – 2022.12'],
+ ['2021 – 2023','Brain Busan21+, Busan','A Study on the Intelligent Port Logistics Location Tracking Based on Blockchain','2021.06 – 2023.05'],
+ ['2018 – 2020','Ministry of Trade, Industry and Energy','Commercialization Project Based on Manufacturing Robots and Virtualization','2018.09 – 2020.01'],
+ ['2018 – 2019','Collabo R&D, Ministry of Trade, Industry and Energy','Manufacturing Robot-based VR Convergence Technology Commercialization Project','2018.09 – 2019.12 · KRW 6 billion'],
+ ['2018 – 2019','Korea Institute of Geological Resources','Image Recognition of Living Space Objects and Development of 3D Informatization Technology for Response to Geological Disaster','2018.03 – 2019.11'],
+ ['2017 – 2018','Industry–academic Collabo R&D, Ministry of SMEs and Startups','Development of a Coding Robot Platform for Artificial Intelligence Education','2017.06 – 2018.05']
+];
+$('fund').innerHTML=fund.map(([y,s,t,d])=>`<div class="row"><div class="yr">${E(y)}</div><div class="what"><b>${E(t)}</b><span>${E(s)}</span><i>${E(d)}</i></div></div>`).join('');
 const pubs=[
- ['Automatic landing method of a reclaimer on the stockpile','IEEE Transactions on Systems, Man, and Cybernetics, Part C','1999'],
- ['Overview of superconducting magnet power supply system for the KSTAR 1st plasma experiment','',''],
- ['Development of In-vessel Vertical Coil (IVC) power supply in KSTAR','','']
+ ['Siddiqui Muhammad Yasir, Hyunsik Ahn','Deep Neural Networks for Accurate Depth Estimation with Latent Space Features','Biomimetics, Vol. 9, No. 747, pp. 1–13','2024','SCIE · IF 3.8'],
+ ['Tianshuai Zhao, Yanming Zhao, Hyunsik Ahn','Pyramid Model of Parallel Fusion Attention Mechanism Based on Channel-Coordinates and Its Application in Medical Images','Traitement du Signal, Vol. 41, No. 5, pp. 2249–2262','2024','SCIE · IF 1.2'],
+ ['Muhammad Sadiq Amin, Hyunsik Ahn','FabNet: A Features Agglomeration-Based Convolutional Neural Network for Multiscale Breast Cancer Histopathology Images Classification','Cancers, Vol. 15, No. 1013, pp. 1–20','2023','SCIE · IF 6.886'],
+ ['Siddiqui Muhammad Yasir, Hyunsik Ahn','Faster Metallic Surface Defect Detection Using Deep Learning with Channel Shuffling','Computers, Materials & Continua, Vol. 75, No. 1','2023','SCIE · IF 3.772'],
+ ['Siddiqui Muhammad Yasir, Muhammad Sadiq Amin, Hyunsik Ahn','3D Instance Segmentation Using Deep Learning on RGB-D Indoor Data','Computers, Materials & Continua, Vol. 72, No. 3, pp. 5777–5791','2022','SCIE · IF 3.772'],
+ ['Muhammad Sadiq Amin, Hyunsik Ahn','Earthquake Disaster Avoidance Learning System Using Deep Learning Based Object Recognition','Cognitive Systems Research, Vol. 66, pp. 221–235','2021','SCIE · IF 4.2'],
+ ['Hyunsik Ahn, Sung Park','Contextual Emotion Appraisal Based on a Sentential Cognitive System for Robots','Applied Sciences, Vol. 11, No. 2027, pp. 1–20','2021','SCIE · IF 2.842'],
+ ['Muhammad Sadiq Amin, Hyunsik Ahn, Young Bok Choi','Human Sentiment and Activity Recognition in Disaster Situations Using Social Media Images Based on Deep Learning','Sensors, Vol. 20, No. 7115, pp. 1–26','2020','SCIE · IF 3.275'],
+ ['Muhammad Sadiq Amin, Siddiqui Muhammad Yasir, Hyunsik Ahn','Recognition of Pashto Handwritten Characters Based on Deep Learning','Sensors, Vol. 20, No. 5884, pp. 1–23','2020','SCIE · IF 3.275'],
+ ['Hyunsik Ahn','Object Handling of Cognitive Robots Using Deep Learning Based Object Recognition','2019 IEEE SmartWorld, IEEE Xplore, published 9 April 2020','2020','Conference'],
+ ['Hyunsik Ahn','A Function as a Service Based Fog Robotic System for Cognitive Robots','Applied Sciences, Vol. 9, 4555','2019','SCIE · IF 2.842'],
+ ['Hyunsik Ahn','A Sentential Cognitive System of Robots for Conversational Human-Robot Interaction','Journal of Intelligent & Fuzzy Systems, Vol. 35, pp. 6047–6059','2018','SCIE · IF 1.851']
 ];
-document.getElementById('pubs').innerHTML=pubs.map(([t,v,y])=>`<li><div><b>${t}</b>${v?`<span>${v}</span>`:''}</div><div class="y">${y}</div></li>`).join('');
+const old=[
+ ['','Automatic Landing Method of a Reclaimer on the Stockpile','IEEE Transactions on Systems, Man, and Cybernetics, Part C','1999',''],
+ ['','Overview of Superconducting Magnet Power Supply System for the KSTAR 1st Plasma Experiment','','',''],
+ ['','Development of In-vessel Vertical Coil (IVC) Power Supply in KSTAR','','','']
+];
+const pub=([a,t,v,y,b])=>`<li><div><b>${E(t)}</b>${a?`<em>${E(a).replace('Hyunsik Ahn','<u>Hyunsik Ahn</u>')}</em>`:''}${v?`<span>${E(v)}</span>`:''}${b?`<small>${E(b)}</small>`:''}</div><div class="y">${E(y)}</div></li>`;
+$('pubs').innerHTML=pubs.map(pub).join('');
+$('old').innerHTML=old.map(pub).join('');
+const pat=[
+ ['2022.04.22','Recycling product classification system and method using deep learning','Registered · 10-2022-2391501'],
+ ['2022.02.18','3D object area division method using RGB-D data and deep learning, and its system','Registered · 10-2022-2366396'],
+ ['2021.12.10','Deep learning model learning system and method, and image classification system and method using the model','Application · 10-2021-0176379'],
+ ['2019.06.26','Remote behaviour imitation robot control system based on a low-cost platform','Registered · 10-1995371'],
+ ['2018.10.11','Emotional exchange smart cradle system and method of providing it','Registered · 10-1909279'],
+ ['2013.02.12','Cognitive system enabling contextual interaction for service robots, and its method','Registered · 10-1234289'],
+ ['2012.03.08','RFID chip bonding system and method using antenna circular reference point detection','Registered · 10-1127079'],
+ ['2011.08.16','Input control method based on hand shape recognition','Registered · 10-1058719'],
+ ['2008.08.06','Linear light shape detection system and method that minimise error','Registered · 10-0852093'],
+ ['2008.04.17','System and method for detecting the magnetic position of a mobile robot using corner shape','Registered · 10-0824744'],
+ ['2003.06.25','Remote control and monitoring devices and methods using the Internet','Registered · 10-0390530'],
+ ['2002.10.09','Digital video editing method','Registered · 10035791'],
+ ['2001.03.21','Cover for compact disc case','Design registration · 30-275393']
+];
+$('pat').innerHTML=pat.map(([d,t,n])=>row([d,t,n,''])).join('');
+const teach=['Artificial Intelligence','Machine Learning & Deep Learning','Application of AI and Deep Learning','AI Frameworks','Python Programming','C & C++ Programming','Embedded Systems','Microprocessors','Electronic Circuits','Electronics Lab','Linear Algebra','Differential Calculus'];
+const skills=['Python','C','C++','Java','Unix','MATLAB','TensorFlow','Keras','PyTorch','GPT','Cursor','Windsurf'];
+$('teach').innerHTML=teach.map(x=>`<span>${E(x)}</span>`).join('');
+$('skills').innerHTML=skills.map(x=>`<span>${E(x)}</span>`).join('');
 const ra=[
  ['Cognitive robotics','Robot cognitive systems built on deep learning, and human–robot interaction.',['Object recognition and tracking','Behaviour prediction and understanding','Autonomous navigation']],
  ['Deep learning algorithms','Building and optimising efficient deep learning models.',['Lightweight model design','Transfer learning','Real-time processing systems']],
