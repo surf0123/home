@@ -137,7 +137,7 @@ img.avatar{object-fit:cover;object-position:top;padding:0}
 .proj .pic{margin:0;border-radius:20px;overflow:hidden;background:#fff}
 .proj .pic img{width:100%;height:auto}
 .sub{font-size:clamp(24px,2.6vw,32px);margin:clamp(48px,6vw,80px) 0 24px}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.gal{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
 .gal figure{margin:0;background:#181b22;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .gal .im{display:grid;gap:2px;background:#000}
 .gal img{width:100%;height:auto;aspect-ratio:auto}
@@ -349,7 +349,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <p class="by">Siddiqui Muhammad Yasir, Muhammad Sadiq Amin, Hyunsik Ahn · Computers, Materials &amp; Continua, 2022</p>
    </div>
   </div>
-  <h3 class="sub">Research in pictures</h3>
   <div class="gal" id="gal"></div>
  </div>
 </section>
@@ -543,8 +542,7 @@ const gal=[
  [['3d2.jpg','3d1.jpg'],'3D shape reconstruction','From a depth image to a point cloud and a surface mesh of a cup.'],
  [['piano.jpg'],'Indoor scene understanding','Object detection labelling chairs, dolls and teddy bears in a living room.'],
  [['raspi.jpg'],'Mobile robot 3D mapping','A tracked mobile robot and the point-cloud map it builds of its surroundings.'],
- [['air2.jpg','air1.jpg'],'Long-reach manipulator','CAD design of a manipulator on a linear stage, and the built prototype.'],
- [['learn.jpg'],'Data for robot learning','Building labelled image datasets to train recognition models.']
+ [['air2.jpg','air1.jpg'],'Long-reach manipulator','CAD design of a manipulator on a linear stage, and the built prototype.']
 ];
 document.getElementById('gal').innerHTML=gal.map(([ims,t,c])=>`<figure><div class="im">${ims.map(i=>`<img src="images/${i}" alt="${t}" loading="lazy">`).join('')}</div><figcaption><b>${t}</b><span>${c}</span></figcaption></figure>`).join('');
 }
