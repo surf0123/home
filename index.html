@@ -144,6 +144,10 @@ img.avatar{object-fit:cover;object-position:top;padding:0}
 .gal figcaption{padding:18px 20px 22px}
 .gal figcaption b{display:block;font-size:18px;font-stretch:108%;margin-bottom:6px}
 .gal figcaption span{color:#b5bbc6;font-size:15px}
+.proj.flip .pic{order:2}
+.proj+.proj{margin-top:clamp(48px,6vw,80px)}
+.proj .by{color:var(--cyan);font-size:15px}
+.proj.flip h3{font-size:clamp(24px,2.8vw,34px)}
 .proj .meta{color:var(--cyan);font-weight:600;margin-bottom:10px}
 .proj h3{font-size:clamp(32px,4vw,48px);font-stretch:112%;margin-bottom:16px}
 .proj p{color:#c3c8d2;font-size:17px}
@@ -171,6 +175,7 @@ footer{background:var(--dark);color:#9aa1ad;padding:28px max(5vw,16px);font-size
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 @media(max-width:860px){
+ .proj.flip .pic{order:0}
  .two,.lab-grid,.hl div,.hero,.prof .grid,.proj{grid-template-columns:minmax(0,1fr)}
  .hero .txt{padding-bottom:0}
  .art{margin-top:8px;justify-self:center;margin-right:0;max-width:460px}
@@ -299,6 +304,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    <div>
     <h3>Tubo</h3>
     <p>Tubo is the lab's humanified robot, built at Tongmyong University as a platform for robotic learning, sensing and autonomy for human–robot interaction.</p>
+   </div>
+  </div>
+  <div class="proj flip">
+   <figure class="pic"><img src="images/medical.jpg" alt="Chest CT slices with marked regions beside their segmentation masks" width="667" height="545"></figure>
+   <div>
+    <h3>A Pyramidal Model of Channel-Coordinates Attention for Medical Image Recognition</h3>
+    <p>A pyramid model that fuses channel and coordinate attention in parallel to recognise regions of interest in medical images, shown here on chest CT slices with their target masks.</p>
+    <p class="by">Tianshuai Zhao, Hyunsik Ahn · ICGHIT 2025; journal version in Traitement du Signal, 2024</p>
    </div>
   </div>
   <h3 class="sub">Research in pictures</h3>
